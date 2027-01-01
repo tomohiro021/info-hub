@@ -4,7 +4,7 @@ from drive_sync import sync_snapshot
 
 def main() -> None:
     feeds_path = Path("config/feeds.json")
-    config = json.loads(feeds_path.read_text(encoding="utf-8"))
+    config = json.loads(feeds_path.read_text(encoding="utf-8-sig"))
     limit = config.get("limit_per_category", 10)
     items = []
     for category in config.get("categories", {}):
@@ -15,3 +15,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
