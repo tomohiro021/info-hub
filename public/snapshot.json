@@ -1,6 +1,6 @@
 {
-  "generated_at_jst": "2027-01-01T18:50:44.841601+09:00",
-  "snapshot_file": "snapshot_20270101_1850.json",
+  "generated_at_jst": "2027-01-01T19:44:57.677012+09:00",
+  "snapshot_file": "snapshot_20270101_1944.json",
   "limit_per_category": 10,
   "total_items": 40,
   "items": [
@@ -20,20 +20,6 @@
     },
     {
       "category": "it",
-      "title": "「仕事思い出してやめてくれってなった」NHKの「ゆく年くる年」でまさかのサイバーセキュリティ企業（NTT）を中継、休み中のエンジニアにダメージを与えてしまう",
-      "url": "https://togetter.com/li/2793261",
-      "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
-      "published_at": "2027-01-01T10:28:56+09:00"
-    },
-    {
-      "category": "it",
-      "title": "米NSAなど5機関、AIで弱体化した現行暗号を名指し公表。あと4年許容から直ちに非推奨など、耐量子暗号移行が3年～8年前倒し | テクノエッジ TechnoEdge",
-      "url": "https://www.techno-edge.net/article/2026/12/31/6200.html",
-      "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
-      "published_at": "2026-12-31T18:29:55+09:00"
-    },
-    {
-      "category": "it",
       "title": "AI時代の生存戦略ではなく、妖怪化しない戦略｜a null-sensei",
       "url": "https://note.com/goroman/n/n6716ea83390b",
       "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
@@ -48,17 +34,31 @@
     },
     {
       "category": "it",
+      "title": "米NSAなど5機関、AIで弱体化した現行暗号を名指し公表。あと4年許容から直ちに非推奨など、耐量子暗号移行が3年～8年前倒し | テクノエッジ TechnoEdge",
+      "url": "https://www.techno-edge.net/article/2026/12/31/6200.html",
+      "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
+      "published_at": "2026-12-31T18:29:55+09:00"
+    },
+    {
+      "category": "it",
+      "title": "「仕事思い出してやめてくれってなった」NHKの「ゆく年くる年」でまさかのサイバーセキュリティ企業（NTT）を中継、休み中のエンジニアにダメージを与えてしまう",
+      "url": "https://togetter.com/li/2793261",
+      "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
+      "published_at": "2027-01-01T10:28:56+09:00"
+    },
+    {
+      "category": "it",
+      "title": "目次 — AI駆動型セキュア設計・開発",
+      "url": "https://sorane.dev/books/security/toc",
+      "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
+      "published_at": "2027-01-01T10:44:13+09:00"
+    },
+    {
+      "category": "it",
       "title": "AI 2027",
       "url": "https://ai-2027.com/ja",
       "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
       "published_at": "2026-12-28T16:06:28+09:00"
-    },
-    {
-      "category": "it",
-      "title": "Claudeやめた - まいの雑記帳",
-      "url": "https://mq1.dev/entry/P3T88MOdMBMY",
-      "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
-      "published_at": "2026-12-31T19:52:06+09:00"
     },
     {
       "category": "it",
@@ -69,10 +69,10 @@
     },
     {
       "category": "it",
-      "title": "2027年からエンジニアは不要になるので、ビジネスサイドに移動する方法を解説する｜手羽先",
-      "url": "https://note.com/teba_eleven/n/n33d4e23ac125",
+      "title": "Claudeやめた - まいの雑記帳",
+      "url": "https://mq1.dev/entry/P3T88MOdMBMY",
       "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
-      "published_at": "2026-12-31T23:55:57+09:00"
+      "published_at": "2026-12-31T19:52:06+09:00"
     },
     {
       "category": "stocks",
@@ -153,13 +153,6 @@
     },
     {
       "category": "trail",
-      "title": "年末TBSで「普通にレベルが違う」 ミニマラソン激走の陸上女子にお茶の間釘付け「走り切った後…」（THE ANSWER） - Yahoo!ニュース",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9MSG9pRGZyNWk0cVBvNWtUOHhNVTU3S0M2UFhHVTZNaF91SW9SMVJlUkswcGs2Y3c2bnI3eloyRk5MZkFwUzM2LUE2Y1lQQmxVZThSQkgyWkRpdk5felFoTFN0aGZYaWdoRnFTYXo0bnotU2RIa3BHSmduWUwtbjQ?oc=5",
-      "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
-      "published_at": "2027-01-01T15:03:00+09:00"
-    },
-    {
-      "category": "trail",
       "title": "【記録】ハーフマラソン上位10選手平均タイム 優勝候補の早稲田大15位 青山学院大は8位 トップは“全員1時間2分切り”の國學院大＜箱根駅伝＞（2027年1月1日掲載）｜日テレNEWS NNN - 日テレNEWS NNN",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5ZTWFlUEtLSzVpWk9Ib1g4YWdBVUZyVGRuTmF2XzhuekxFaXprcGY4QXlmUERIelBKNnVHSlRGQmxDMk5WNmdNN056Tklpb0U4MXIySWQ3M1lncFpIanQzZzF3dkdtT29PeUhZd3I2SFhrd0JGRUhPc3NZVQ?oc=5",
       "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
@@ -171,6 +164,20 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9mdGt5RkpkTlRVY0VIamtVUzRhTmxjMmkzUUYtWkduTjVGWGR1TFNpbEVBczdBT0dxNWx3WFI1ODRHaGtYRUpUU29DTEZGRER2OXNzZzFn?oc=5",
       "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
       "published_at": "2027-01-01T18:11:00+09:00"
+    },
+    {
+      "category": "trail",
+      "title": "年末TBSで「普通にレベルが違う」 ミニマラソン激走の陸上女子にお茶の間釘付け「走り切った後…」（THE ANSWER） - Yahoo!ニュース",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9MSG9pRGZyNWk0cVBvNWtUOHhNVTU3S0M2UFhHVTZNaF91SW9SMVJlUkswcGs2Y3c2bnI3eloyRk5MZkFwUzM2LUE2Y1lQQmxVZThSQkgyWkRpdk5felFoTFN0aGZYaWdoRnFTYXo0bnotU2RIa3BHSmduWUwtbjQ?oc=5",
+      "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
+      "published_at": "2027-01-01T15:03:00+09:00"
+    },
+    {
+      "category": "trail",
+      "title": "三条市の元旦マラソン、半世紀以上の歴史に幕 風雨をものともせず力走 【名簿あり】 - 新潟日報",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1WR0NOTG0zaFhMUE8yMFBlbGhYOElSQ1k0bC1MTTJ0YkZwVDdwMnVjSzh4MUcwT0VNS1Qzc1l0V0JITXlDZWJJclY5cHFqYVpLblVzNXktUVVONU8xa3c?oc=5",
+      "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
+      "published_at": "2027-01-01T19:00:00+09:00"
     },
     {
       "category": "trail",
@@ -195,13 +202,6 @@
     },
     {
       "category": "trail",
-      "title": "1月1日 陸上長距離部 ニューイヤー駅伝2027 試合結果 - トヨタイムズスポーツ",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9fb3NRSFpHZzFPM3RuLTNqcUtydzJIbnk0VWVOVTIwTldwZDV6aURmbWFfYmM5TTFJUW5TblFZeHZmVEdsTDdNNUdnLW9kLU5YNEt5dFg1XzVfTFphTXlJMjhpZVh5WlU?oc=5",
-      "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
-      "published_at": "2027-01-01T12:31:48+09:00"
-    },
-    {
-      "category": "trail",
       "title": "松山城で2027年走り初め 恒例「城山登山マラソン」565人駆ける - 愛媛新聞",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5lVkdOaEhIa0ZzSzl6ZmxfOW9DMHNJV20wN0E4dTZ4Ul83QTVRR0hjbzMwVWhnM0N6T25EQ3M2RmFlSGNCalE3YTc2UU5tNGxia1JUUGQxVi1TVnRaUWJiZQ?oc=5",
       "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
@@ -223,10 +223,10 @@
     },
     {
       "category": "mountaineering",
-      "title": "「雪洞が壊れ寒い」“初日の出”目的で富士山単独登山の男性が遭難 1日午前7時ごろに5合目付近で警察に救助される - TBS NEWS DIG",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFAxWmFoNUM5S1NLM3FiUXFibEpVY0pzWVNLenk5NFFGdDB0UEpZaHYxUThnckVNZHRhVk1rMkVodVY1TW51a3pXSl9neEw5Vjhxaklhd0VuYw?oc=5",
+      "title": "\"初日の出\"目的で富士登山した43歳男性が遭難「雪洞が壊れてしまって寒い」山岳救助隊が出動し救助…男性は低体温症か＝静岡県警 | 静岡のニュース | SBSNEWS | 静岡放送 (1ページ) - TBS NEWS DIG",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1HXzd0UlVBZlRlenFrQ1NHcEdXa0VmQkxRQ05JQ3JNS1daSlZKdDlIYXNNUEtGdTJ4UFc5a21YdFNySmNtLXN0Y1RvUXJsOHlFTFNGZGpxM3lacjgzMEdtLTJXNEh0aEk?oc=5",
       "source_feed": "https://news.google.com/rss/search?q=%E7%99%BB%E5%B1%B1+OR+%E5%B1%B1%E8%A1%8C+OR+%E3%83%A4%E3%83%9E%E3%83%83%E3%83%97&hl=ja&gl=JP&ceid=JP:ja",
-      "published_at": "2027-01-01T16:37:23+09:00"
+      "published_at": "2027-01-01T09:33:00+09:00"
     },
     {
       "category": "mountaineering",
@@ -251,10 +251,10 @@
     },
     {
       "category": "mountaineering",
-      "title": "【ひつじ年生まれは入園無料】宝登山小動物公園が「SUSABINO ZOOMEE」としてリニューアルオープン｜埼玉・長瀞 - au Webポータル",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SZnNmUTYxcUNrUi1aYUdPOFdwc2dFdENNTnd6QlRabFFrWDg0SElyMWlMTFQwNnV0M2tiX2hadmUyVDVXSXFhOEZrU0lQTjY4N05Wc0VweXU4RGM2QmlKMW5VcThXNlZqcW5LbUpn?oc=5",
+      "title": "『Cairn』レビュー｜誰もクリアしていない高難度登山ゲームを10時間で登頂 - 電ファミニコゲーマー",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBYOXRoRVR5UUY1ZGJrclMzdXduYUcwd2NLZC16anMtazV4X2lRREZCRG5iQVlHWDJ3ZmtfUHhnQzdncldibFlvQ2JNNUtqQmpOVV9YazlHSklvNnZHV3VaQjNPLWp1QQ?oc=5",
       "source_feed": "https://news.google.com/rss/search?q=%E7%99%BB%E5%B1%B1+OR+%E5%B1%B1%E8%A1%8C+OR+%E3%83%A4%E3%83%9E%E3%83%83%E3%83%97&hl=ja&gl=JP&ceid=JP:ja",
-      "published_at": "2027-01-01T12:29:18+09:00"
+      "published_at": "2027-01-01T06:50:00+09:00"
     },
     {
       "category": "mountaineering",
@@ -265,13 +265,6 @@
     },
     {
       "category": "mountaineering",
-      "title": "松山城で2027年走り初め 恒例「城山登山マラソン」565人駆ける - 47NEWS",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5FT2otcDFLUU1VaS1FZHRrb01id196dl8yc1czTFNkX3RpLUlVSGk5NHZEWC12U3ZsN053T3VNMWoxTjMtdlpTbHA1bw?oc=5",
-      "source_feed": "https://news.google.com/rss/search?q=%E7%99%BB%E5%B1%B1+OR+%E5%B1%B1%E8%A1%8C+OR+%E3%83%A4%E3%83%9E%E3%83%83%E3%83%97&hl=ja&gl=JP&ceid=JP:ja",
-      "published_at": "2027-01-01T16:22:00+09:00"
-    },
-    {
-      "category": "mountaineering",
       "title": "富士山と初日の出 年越し登山で遭難事故 自称43歳の会社員男性を警察が救助 道に迷い雪洞でしのぐ 12月31日夜11時32分に110番通報 誘導して消防の救急隊へ 最低気温－17℃の極寒（テレビ静岡NEWS） - Yahoo!ニュース",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5BcVNHbkRYVlZZMW4wTHptSlgySDlZQ3UtdmR1RGljdmYybE1jbHBHQlB2TUdlUU5RSXY4eXRkakFFeXJPZmNpOF9sNW9nMHExVk80UmRMejZnLW5EUWc4WU5IdTUwYjY3bkNHVDNNdEYwT2t5RnI2Xzc5OE9lMW8?oc=5",
       "source_feed": "https://news.google.com/rss/search?q=%E7%99%BB%E5%B1%B1+OR+%E5%B1%B1%E8%A1%8C+OR+%E3%83%A4%E3%83%9E%E3%83%83%E3%83%97&hl=ja&gl=JP&ceid=JP:ja",
@@ -279,10 +272,17 @@
     },
     {
       "category": "mountaineering",
-      "title": "\"初日の出\"目的で富士登山した43歳男性が遭難「雪洞が壊れてしまって寒い」山岳救助隊が出動し救助…男性は低体温症か＝静岡県警 | 静岡のニュース | SBSNEWS | 静岡放送 (2ページ) - TBS NEWS DIG",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5qckNUN1MyTFZpRzk1cVVQdmlBTWpvVE5IR2xfWVFDMXJ6UjloVWJ5Yk1Ea3BZWDVDSUpGWENpZXVmdTlnZHl4cVE4T3lWZzdyanE0NklndndfOVBQY2VYdE9xYw?oc=5",
+      "title": "【ひつじ年生まれは入園無料】宝登山小動物公園が「SUSABINO ZOOMEE」としてリニューアルオープン｜埼玉・長瀞 - au Webポータル",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SZnNmUTYxcUNrUi1aYUdPOFdwc2dFdENNTnd6QlRabFFrWDg0SElyMWlMTFQwNnV0M2tiX2hadmUyVDVXSXFhOEZrU0lQTjY4N05Wc0VweXU4RGM2QmlKMW5VcThXNlZqcW5LbUpn?oc=5",
       "source_feed": "https://news.google.com/rss/search?q=%E7%99%BB%E5%B1%B1+OR+%E5%B1%B1%E8%A1%8C+OR+%E3%83%A4%E3%83%9E%E3%83%83%E3%83%97&hl=ja&gl=JP&ceid=JP:ja",
-      "published_at": "2027-01-01T09:33:00+09:00"
+      "published_at": "2027-01-01T12:29:18+09:00"
+    },
+    {
+      "category": "mountaineering",
+      "title": "【危険】閉山期間の富士山で遭難救助 初日の出を見ようと登った４３歳男性が救助要請 - 日テレNEWS NNN",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Rb1VQT3B6cXptdkdNdXhlMzVrUXN3M1JER09ieHcyQk4yYkNGMmN3anhvOUI1a2lET0F6NEY4WDQ5SWw2M25zYWxrN2NxbVVYblVSVXRpUUI4ZU9rRlRtWUVvS1VTSk0yYWU5czJ1ck5QSjExVG81OFpyOXR6OTA?oc=5",
+      "source_feed": "https://news.google.com/rss/search?q=%E7%99%BB%E5%B1%B1+OR+%E5%B1%B1%E8%A1%8C+OR+%E3%83%A4%E3%83%9E%E3%83%83%E3%83%97&hl=ja&gl=JP&ceid=JP:ja",
+      "published_at": "2027-01-01T16:45:02+09:00"
     }
   ],
   "feed_errors": []
