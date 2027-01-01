@@ -1,4 +1,4 @@
-﻿name: Collect News
+name: Collect News
 
 on:
   schedule:
@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install dependencies
+        run: pip install google-api-python-client google-auth
       - name: Run fetch_news
         env:
           GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
