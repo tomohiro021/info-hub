@@ -1,24 +1,19 @@
 {
   "limit_per_category": 10,
   "timeout_sec": 15,
-  "user_agent": "info-hub-bot/1.0 (+https://github.com/tomohiro021/info-hub)",
+  "user_agent": "info-hub-bot/1.0",
   "categories": {
     "it": [
-      "https://feeds.feedburner.com/hatena/b/hotentry",
-      "https://rss.itmedia.co.jp/rss/2.0/ait.xml",
-      "https://aws.amazon.com/jp/blogs/news/feed/"
+      "https://b.hatena.ne.jp/hotentry/it.rss"
     ],
     "stocks": [
-      "https://finance.yahoo.co.jp/rss/topic/stocks.xml",
-      "https://kabutan.jp/news/marketnews/"
+      "https://news.google.com/rss/search?q=%E6%A0%AA%E5%BC%8F+%E5%B8%82%E6%B3%81+OR+%E6%B1%BA%E7%AE%97&hl=ja&gl=JP&ceid=JP:ja"
     ],
     "trail": [
-      "https://www.runnersworld.com/rss/all.xml/",
-      "https://trailrunnermag.com/feed/"
+      "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja"
     ],
     "mountaineering": [
-      "https://yamap.com/magazine/feed",
-      "https://www.yamareco.com/modules/yamareco/rss.php"
+      "https://news.google.com/rss/search?q=%E7%99%BB%E5%B1%B1+OR+%E5%B1%B1%E8%A1%8C+OR+%E3%83%A4%E3%83%9E%E3%83%83%E3%83%97&hl=ja&gl=JP&ceid=JP:ja"
     ]
   }
 }
