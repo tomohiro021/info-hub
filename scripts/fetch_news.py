@@ -163,7 +163,7 @@ def main() -> None:
     drive_result = sync_snapshot(payload, snapshot_name=snapshot_name)
     print(
         f"Synced {len(items)} items (errors={len(errors)}) "
-        f"snapshot_id={drive_result['snapshot_id']} latest_id={drive_result['latest_id']}"
+        f"snapshot={drive_result['snapshot_path']} latest={drive_result['latest_path']}"
     )
 
 
