@@ -1,6 +1,6 @@
 {
-  "generated_at_jst": "2027-01-01T19:53:51.455711+09:00",
-  "snapshot_file": "snapshot_20270101_1953.json",
+  "generated_at_jst": "2027-01-01T19:57:43.293838+09:00",
+  "snapshot_file": "snapshot_20270101_1957.json",
   "limit_per_category": 10,
   "total_items": 40,
   "items": [
@@ -34,17 +34,17 @@
     },
     {
       "category": "it",
-      "title": "米NSAなど5機関、AIで弱体化した現行暗号を名指し公表。あと4年許容から直ちに非推奨など、耐量子暗号移行が3年～8年前倒し | テクノエッジ TechnoEdge",
-      "url": "https://www.techno-edge.net/article/2026/12/31/6200.html",
-      "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
-      "published_at": "2026-12-31T18:29:55+09:00"
-    },
-    {
-      "category": "it",
       "title": "「仕事思い出してやめてくれってなった」NHKの「ゆく年くる年」でまさかのサイバーセキュリティ企業（NTT）を中継、休み中のエンジニアにダメージを与えてしまう",
       "url": "https://togetter.com/li/2793261",
       "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
       "published_at": "2027-01-01T10:28:56+09:00"
+    },
+    {
+      "category": "it",
+      "title": "米NSAなど5機関、AIで弱体化した現行暗号を名指し公表。あと4年許容から直ちに非推奨など、耐量子暗号移行が3年～8年前倒し | テクノエッジ TechnoEdge",
+      "url": "https://www.techno-edge.net/article/2026/12/31/6200.html",
+      "source_feed": "https://b.hatena.ne.jp/hotentry/it.rss",
+      "published_at": "2026-12-31T18:29:55+09:00"
     },
     {
       "category": "it",
@@ -195,17 +195,17 @@
     },
     {
       "category": "trail",
-      "title": "ゆうちゃみが人生初のマラソン大会出場 ハーフマラソン完走に挑戦 - テレビ東京",
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMHlPYVY3OGo3TFpHMG1Yc3IxbUNhcmtwNWNpZ2hXVkhTSnl3ZUtsM2c3U3NKczlfRDRJcmpiY2IzZXg4NEJMV1RSNk9hTUlyTGlfVURSZFZqcC1lb3ljUW5UVVRDX2pvZDcwX1FyaHpiMFlReDRMRzVzcFRlZDVZOTlSNmtIWEJueXJpdHI4cUp0dw?oc=5",
-      "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
-      "published_at": "2026-12-27T17:00:00+09:00"
-    },
-    {
-      "category": "trail",
       "title": "松山城で2027年走り初め 恒例「城山登山マラソン」565人駆ける - 愛媛新聞",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5lVkdOaEhIa0ZzSzl6ZmxfOW9DMHNJV20wN0E4dTZ4Ul83QTVRR0hjbzMwVWhnM0N6T25EQ3M2RmFlSGNCalE3YTc2UU5tNGxia1JUUGQxVi1TVnRaUWJiZQ?oc=5",
       "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
       "published_at": "2027-01-01T16:24:35+09:00"
+    },
+    {
+      "category": "trail",
+      "title": "ゆうちゃみが人生初のマラソン大会出場 ハーフマラソン完走に挑戦 - テレビ東京",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMHlPYVY3OGo3TFpHMG1Yc3IxbUNhcmtwNWNpZ2hXVkhTSnl3ZUtsM2c3U3NKczlfRDRJcmpiY2IzZXg4NEJMV1RSNk9hTUlyTGlfVURSZFZqcC1lb3ljUW5UVVRDX2pvZDcwX1FyaHpiMFlReDRMRzVzcFRlZDVZOTlSNmtIWEJueXJpdHI4cUp0dw?oc=5",
+      "source_feed": "https://news.google.com/rss/search?q=%E3%83%88%E3%83%AC%E3%82%A4%E3%83%AB%E3%83%A9%E3%83%B3+OR+%E3%83%88%E3%83%AC%E3%83%A9%E3%83%B3+OR+%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3+OR+%E3%83%A9%E3%83%B3%E3%83%8B%E3%83%B3%E3%82%B0&hl=ja&gl=JP&ceid=JP:ja",
+      "published_at": "2026-12-27T17:00:00+09:00"
     },
     {
       "category": "trail",
