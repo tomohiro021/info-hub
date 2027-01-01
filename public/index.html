@@ -1,0 +1,17 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>info-hub</title>
+</head>
+<body>
+  <h1>info-hub</h1>
+  <pre id="out">Loading...</pre>
+  <script>
+    fetch("./snapshot.json")
+      .then((r) => r.json())
+      .then((d) => { document.getElementById("out").textContent = JSON.stringify(d, null, 2); })
+      .catch((e) => { document.getElementById("out").textContent = String(e); });
+  </script>
+</body>
+</html>
