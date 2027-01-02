@@ -4,6 +4,7 @@ import gzip
 import html
 import json
 import re
+import time
 import unicodedata
 import urllib.error
 import urllib.parse
@@ -21,6 +22,7 @@ from drive_sync import sync_snapshot
 
 JST = ZoneInfo("Asia/Tokyo")
 FRESHNESS_HOURS = 48
+FEED_SLEEP_SEC = 0.6
 OG_TIMEOUT_SEC = 6
 OG_MAX_BYTES = 384 * 1024
 OG_WORKERS = 6
@@ -37,25 +39,169 @@ CATEGORY_FALLBACK_META: dict[str, tuple[str, str, str]] = {
     "mountaineering": ("#334155", "#0f172a", "MOUNTAIN"),
 }
 
-KEYWORD_BOOSTS: dict[str, tuple[str, ...]] = {
+KEYWORD_BOOSTS: dict[str, tuple[tuple[str, float], ...]] = {
     "it": (
-        "AI", "生成AI", "LLM", "セキュリティ", "脆弱性", "障害", "サイバー",
-        "発表", "リリース", "新機能", "公開", "買収", "クラウド", "OS",
+        ("セキュリティ", 6.0),
+        ("脆弱性", 7.0),
+        ("ゼロデイ", 7.0),
+        ("ランサムウェア", 7.0),
+        ("サイバー", 5.0),
+        ("障害", 5.0),
+        ("パッチ", 5.0),
+        ("生成AI", 6.0),
+        ("AI", 4.0),
+        ("LLM", 5.0),
+        ("クラウド", 4.0),
+        ("AWS", 5.0),
+        ("Azure", 5.0),
+        ("GCP", 5.0),
+        ("Kubernetes", 5.0),
+        ("Linux", 4.0),
+        ("Python", 4.0),
+        ("TypeScript", 4.0),
+        ("オープンソース", 5.0),
+        ("OSS", 5.0),
+        ("公式", 4.0),
+        ("ドキュメント", 4.0),
+        ("API", 4.0),
+        ("発表", 3.0),
+        ("リリース", 4.0),
+        ("新機能", 3.0),
+        ("公開", 2.0),
+        ("買収", 3.0),
     ),
     "stocks": (
-        "決算", "好決算", "上方修正", "下方修正", "増配", "減配", "自社株買い",
-        "最高益", "増益", "減益", "急騰", "急落", "半導体", "通期", "業績",
-        "IPO", "TOB", "上場", "配当",
+        ("上方修正", 8.0),
+        ("下方修正", 7.0),
+        ("決算発表", 7.0),
+        ("好決算", 7.0),
+        ("増配", 7.0),
+        ("自社株買い", 7.0),
+        ("最高益", 6.0),
+        ("増益", 5.0),
+        ("減益", 4.0),
+        ("半導体", 6.0),
+        ("電線", 6.0),
+        ("重工", 6.0),
+        ("防衛", 6.0),
+        ("個別株", 6.0),
+        ("銀行", 5.0),
+        ("メガバンク", 5.0),
+        ("金融", 5.0),
+        ("保険", 4.0),
+        ("決算", 5.0),
+        ("業績", 4.0),
+        ("通期", 4.0),
+        ("急騰", 4.0),
+        ("急落", 4.0),
+        ("IPO", 5.0),
+        ("TOB", 5.0),
+        ("上場", 3.0),
+        ("配当", 3.0),
+        ("日経平均", 4.0),
+        ("TOPIX", 4.0),
+        ("長期金利", 4.0),
+        ("金利", 3.0),
     ),
     "trail": (
-        "トレイル", "トレラン", "マラソン", "ハーフマラソン", "大会", "レース",
-        "シューズ", "新記録", "駅伝", "完走", "開催", "エントリー",
+        ("トレイル", 6.0),
+        ("トレラン", 6.0),
+        ("マラソン", 4.0),
+        ("ハーフマラソン", 4.0),
+        ("大会", 3.0),
+        ("レース", 4.0),
+        ("シューズ", 4.0),
+        ("新記録", 5.0),
+        ("駅伝", 4.0),
+        ("完走", 3.0),
+        ("開催", 2.0),
+        ("エントリー", 3.0),
     ),
     "mountaineering": (
-        "登山", "遭難", "救助", "山行", "富士山", "アルプス", "滑落",
-        "大雪", "吹雪", "ヤマップ", "YAMAP", "山小屋", "雪山", "紅葉",
+        ("登山", 5.0),
+        ("遭難", 6.0),
+        ("救助", 5.0),
+        ("山行", 5.0),
+        ("富士山", 4.0),
+        ("アルプス", 5.0),
+        ("滑落", 5.0),
+        ("大雪", 4.0),
+        ("吹雪", 4.0),
+        ("ヤマップ", 5.0),
+        ("YAMAP", 5.0),
+        ("山小屋", 4.0),
+        ("雪山", 5.0),
+        ("紅葉", 3.0),
     ),
 }
+
+# --- 株カテゴリ: 投信・REIT 定型ページ判定 ---
+STOCK_FUND_BOILERPLATE_TERMS = (
+    "投資信託", "投信", "基準価格", "基準価額", "分配金", "reit", "リート",
+    "ファンド情報", "毎月決算型", "年4回決算型", "年2回決算型", "年1回決算型",
+    "年6回決算型", "年12回決算型", "隔月決算型", "ファンド（", "ファンド(",
+)
+STOCK_FUND_URL_PATTERNS = (
+    "/fund/", "/funds/", "/reit/", "finance.yahoo.co.jp/quote/",
+)
+STOCK_FUND_EXCEPTION_TERMS = (
+    "上方修正", "下方修正", "増配", "減配", "自社株買い", "決算発表", "好決算",
+    "日経平均", "topix", "nyダウ", "s&p", "ナスダック", "nasdaq", "長期金利",
+    "政策金利", "金利", "利上げ", "利下げ", "fomc", "日銀", "frb",
+)
+
+# --- 株カテゴリ: 無関係NGワード & 整合キーワード ---
+STOCK_NG_TERMS = (
+    "ウイスキー", "ウィスキー", "グルメ", "ランチ", "ディナー", "レストラン",
+    "カフェ", "観光", "旅行", "ホテル", "温泉", "旅館", "福袋", "スイーツ",
+    "ラーメン", "寿司", "ビール", "ワイン", "日本酒", "焼酎", "ファッション",
+    "コスメ", "占い", "映画", "アニメ", "ゲーム", "エンタメ", "芸能",
+    "アイドル", "レシピ", "弁当", "おせち", "初詣", "動物園", "水族館",
+    "パチンコ", "スロット", "競馬", "競艇", "競輪", "宝くじ", "スニーカー",
+    "フリース", "インソール", "収納ボックス", "ハンドメイド",
+)
+STOCK_REQUIRED_TERMS = (
+    "株", "決算", "業績", "上方修正", "下方修正", "増配", "減配", "配当",
+    "自社株買い", "営業利益", "経常利益", "最終利益", "純利益", "売上高",
+    "指数", "日経", "topix", "ダウ", "s&p", "ナスダック", "nasdaq",
+    "金利", "国債", "債券", "為替", "円高", "円安", "ドル円",
+    "市場", "市況", "相場", "銘柄", "証券", "上場", "ipo", "tob",
+    "半導体", "電線", "重工", "防衛", "銀行", "金融", "保険", "メガバンク",
+    "自動車", "製造業", "景気", "インフレ", "利上げ", "利下げ", "日銀",
+    "frb", "fomc", "経済", "投資", "先物", "ny市場", "東京市場",
+)
+
+# --- ITカテゴリ: まとめ・個人ブログ・エンタメノイズ除外/減点 ---
+IT_BLOCKED_SOURCES = (
+    "ゴールデンタイムズ", "楽天ブログ", "はてな匿名ダイアリー", "痛いニュース",
+    "vipper", "ハムスター速報", "ニュー速", "togetter", "ガールズちゃんねる",
+    "まとめサイト", "まとめ速報", "2chまとめ", "5chまとめ", "なんj",
+)
+IT_BLOCKED_URL_PATTERNS = (
+    "plaza.rakuten.co.jp", "anond.hatelabo.jp", "blog.livedoor.jp",
+    "goldennews", "togetter.com", "fc2.com", "ameblo.jp", "2ch.sc", "5ch.net",
+)
+IT_NOISE_TITLE_PATTERNS = (
+    "記事一覧（", "ランキングtop", "着物姿", "フリース", "インソール",
+    "収納ボックス", "ハンドメイド", "ワークマン", "楽天お買い物マラソン",
+    "タイムセール", "まとめ読みebook", "オフショット", "紅白",
+)
+IT_TRUSTED_SOURCES = (
+    "itmedia", "atmarkit", "@it", "publickey", "gigazine", "cnet", "zdnet",
+    "impress", "watch", "techcrunch", "gihyo", "nikkei xtech", "日経クロステック",
+    "ascii", "codezine", "enterprisezine", "security", "ipa", "jpcert",
+    "microsoft", "google", "aws", "amazon", "github", "cloudflare", "mozilla",
+)
+IT_TRUSTED_URL_DOMAINS = (
+    "itmedia.co.jp", "atmarkit.itmedia.co.jp", "publickey1.jp", "gigazine.net",
+    "japan.cnet.com", "japan.zdnet.com", "impress.co.jp", "gihyo.jp",
+    "xtech.nikkei.com", "ascii.jp", "codezine.jp", "enterprisezine.jp",
+    "ipa.go.jp", "jpcert.or.jp", "microsoft.com", "googleblog.com",
+    "aws.amazon.com", "github.blog", "cloudflare.com", "mozilla.org",
+)
+IT_LOW_SIGNAL_SOURCES = (
+    "ねとらぼ", "キーマンズネット", "note",
+)
 
 TRACKING_QUERY_KEYS = {
     "oc", "fbclid", "gclid", "mc_cid", "mc_eid", "ref", "source",
@@ -258,6 +404,47 @@ def _titles_are_similar(key_a: str, key_b: str) -> bool:
         return True
     ratio = SequenceMatcher(None, key_a, key_b).ratio()
     return ratio >= 0.72
+
+
+def _check_category_filter(category: str, title: str, source: str, url: str) -> str | None:
+    """Return exclusion reason string if entry should be filtered out, else None."""
+    title_l = unicodedata.normalize("NFKC", title).lower()
+    source_l = unicodedata.normalize("NFKC", source).lower()
+    url_l = (url or "").lower()
+
+    if category == "stocks":
+        # 1. Fund / REIT boilerplate exclusion (with genuine market/earnings exceptions)
+        is_fund = any(term in title_l or term in url_l for term in STOCK_FUND_BOILERPLATE_TERMS) or any(
+            pat in url_l for pat in STOCK_FUND_URL_PATTERNS
+        )
+        if is_fund:
+            has_exception = any(exc in title_l for exc in STOCK_FUND_EXCEPTION_TERMS)
+            if not has_exception:
+                return "stocks_fund_reit"
+            # Even with exception terms, boilerplate fund quote titles like
+            # "基準価格・投資信託情報" or "(毎月決算型)" / "(年4回決算型)" stay excluded.
+            if any(bp in title_l for bp in ("基準価格", "基準価額", "投資信託情報", "毎月決算型", "年4回決算型")):
+                return "stocks_fund_reit"
+
+        # 2. Unrelated NG words
+        if any(ng in title_l for ng in STOCK_NG_TERMS):
+            return "stocks_ng_topic"
+
+        # 3. Category relevance check
+        if not any(req in title_l for req in STOCK_REQUIRED_TERMS):
+            return "stocks_off_topic"
+
+    elif category == "it":
+        # 1. Matome / personal blog sources and domains
+        if any(bs in source_l or bs in title_l for bs in IT_BLOCKED_SOURCES):
+            return "it_blog_matome"
+        if any(bd in url_l for bd in IT_BLOCKED_URL_PATTERNS):
+            return "it_blog_matome"
+        # 2. Obvious non-tech / lifestyle / archive pages
+        if any(np in title_l for np in IT_NOISE_TITLE_PATTERNS):
+            return "it_non_tech_noise"
+
+    return None
 
 
 def _extract_feed_image(item: ET.Element) -> str | None:
@@ -537,23 +724,47 @@ def _fetch_feed(url: str, timeout_sec: int, user_agent: str) -> list[dict[str, A
     return entries
 
 
-def _compute_score(category: str, title: str, mention_count: int, published_dt: datetime, now_jst: datetime) -> float:
+def _compute_score(
+    category: str,
+    title: str,
+    source: str,
+    url: str,
+    mention_count: int,
+    published_dt: datetime,
+    now_jst: datetime,
+) -> float:
     age_hours = max(0.0, (now_jst - published_dt).total_seconds() / 3600.0)
-    freshness = 45.0 * max(0.0, 1.0 - age_hours / float(FRESHNESS_HOURS))
+    freshness = 40.0 * max(0.0, 1.0 - age_hours / float(FRESHNESS_HOURS))
 
-    mention_score = min(35.0, 10.0 + max(0, mention_count - 1) * 12.5)
+    mention_score = min(30.0, 8.0 + max(0, mention_count - 1) * 11.0)
 
-    keywords = KEYWORD_BOOSTS.get(category, ())
-    upper_title = title.upper()
-    hits = sum(1 for kw in keywords if kw.upper() in upper_title)
-    keyword_score = min(20.0, hits * 5.0)
+    title_u = unicodedata.normalize("NFKC", title).upper()
+    keyword_score = 0.0
+    for kw, weight in KEYWORD_BOOSTS.get(category, ()):
+        if kw.upper() in title_u:
+            keyword_score += weight
+    keyword_score = min(25.0, keyword_score)
 
-    return round(min(100.0, freshness + mention_score + keyword_score), 1)
+    source_adj = 0.0
+    src_l = (source or "").lower()
+    url_l = (url or "").lower()
+    if category == "it":
+        if any(ts in src_l for ts in IT_TRUSTED_SOURCES) or any(td in url_l for td in IT_TRUSTED_URL_DOMAINS):
+            source_adj += 8.0
+        if any(ls in src_l for ls in IT_LOW_SIGNAL_SOURCES):
+            source_adj -= 12.0
+    elif category == "stocks":
+        if any(s in src_l for s in ("日経", "nikkei", "bloomberg", "reuters", "ロイター", "株探", "kabutan", "みんかぶ", "東洋経済", "ダイヤモンド")):
+            source_adj += 5.0
+
+    total = max(0.0, min(100.0, freshness + mention_score + keyword_score + source_adj))
+    return round(total, 1)
 
 
-def _deduplicate_entries(raw_entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _deduplicate_entries(raw_entries: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
     clusters: list[dict[str, Any]] = []
     seen_urls: dict[str, dict[str, Any]] = {}
+    merged_count = 0
 
     for entry in raw_entries:
         norm_url = _normalize_url(entry["url"])
@@ -570,6 +781,7 @@ def _deduplicate_entries(raw_entries: list[dict[str, Any]]) -> list[dict[str, An
                     break
 
         if matched is not None:
+            merged_count += 1
             matched["mention_count"] += 1
             if norm_url:
                 seen_urls[norm_url] = matched
@@ -599,7 +811,7 @@ def _deduplicate_entries(raw_entries: list[dict[str, Any]]) -> list[dict[str, An
         if norm_url:
             seen_urls[norm_url] = item
 
-    return clusters
+    return clusters, merged_count
 
 
 def main() -> None:
@@ -619,11 +831,17 @@ def main() -> None:
     items: list[dict[str, Any]] = []
     errors: list[dict[str, str]] = []
     resolve_targets: list[dict[str, Any]] = []
+    filter_stats: dict[str, dict[str, Any]] = {}
 
     for category, urls in categories.items():
         raw_cat_entries: list[dict[str, Any]] = []
+        raw_total = 0
+        stale_dropped = 0
+        excluded_reasons: dict[str, int] = {}
 
-        for url in urls:
+        for feed_idx, url in enumerate(urls):
+            if feed_idx > 0:
+                time.sleep(FEED_SLEEP_SEC)
             try:
                 entries = _fetch_feed(url, timeout_sec=timeout_sec, user_agent=user_agent)
             except Exception as exc:
@@ -631,13 +849,20 @@ def main() -> None:
                 continue
 
             for entry in entries:
+                raw_total += 1
                 pub_dt = entry.get("published_dt")
                 if pub_dt is None:
+                    stale_dropped += 1
                     continue
                 if pub_dt < cutoff_dt or pub_dt > now_jst + timedelta(hours=6):
+                    stale_dropped += 1
                     continue
                 base_title, source = _split_title_and_source(entry["title"], entry.get("source"))
                 if not base_title:
+                    continue
+                reason = _check_category_filter(category, base_title, source, entry["url"])
+                if reason:
+                    excluded_reasons[reason] = excluded_reasons.get(reason, 0) + 1
                     continue
                 raw_cat_entries.append(
                     {
@@ -651,11 +876,13 @@ def main() -> None:
                     }
                 )
 
-        deduped = _deduplicate_entries(raw_cat_entries)
+        deduped, merged_dups = _deduplicate_entries(raw_cat_entries)
         for d in deduped:
             d["score"] = _compute_score(
                 category=category,
                 title=d["title"],
+                source=d.get("source", ""),
+                url=d["url"],
                 mention_count=d["mention_count"],
                 published_dt=d["published_dt"],
                 now_jst=now_jst,
@@ -663,6 +890,15 @@ def main() -> None:
 
         deduped.sort(key=lambda x: (-x["score"], -x["published_dt"].timestamp()))
         top_items = deduped[:limit]
+
+        filter_stats[category] = {
+            "raw_entries": raw_total,
+            "stale_or_invalid_date": stale_dropped,
+            "excluded": excluded_reasons,
+            "dedup_merged": merged_dups,
+            "candidates": len(deduped),
+            "selected": len(top_items),
+        }
 
         for idx, d in enumerate(top_items, start=1):
             record: dict[str, Any] = {
@@ -710,6 +946,7 @@ def main() -> None:
         "limit_per_category": limit,
         "freshness_hours": FRESHNESS_HOURS,
         "total_items": len(items),
+        "filter_stats": filter_stats,
         "items": items,
         "feed_errors": errors,
     }
@@ -726,6 +963,12 @@ def main() -> None:
         f"Synced {len(items)} items (errors={len(errors)}) "
         f"snapshot={drive_result['snapshot_path']} latest={drive_result['latest_path']}"
     )
+    for cat, st in filter_stats.items():
+        print(
+            f"  [{cat}] raw={st['raw_entries']} stale={st['stale_or_invalid_date']} "
+            f"excluded={st['excluded']} merged={st['dedup_merged']} "
+            f"candidates={st['candidates']} selected={st['selected']}"
+        )
 
 
 if __name__ == "__main__":

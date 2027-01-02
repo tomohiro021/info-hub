@@ -137,6 +137,17 @@
       height: 100%;
       object-fit: cover;
     }
+    .thumb-wrap.is-contain {
+      background: #161b26;
+    }
+    .thumb-wrap.is-contain img {
+      object-fit: contain;
+      padding: 8px;
+      background: #161b26;
+    }
+    .grid.single .thumb-wrap.is-contain img {
+      padding: 16px;
+    }
     .rank-badge {
       position: absolute;
       top: 6px;
@@ -312,6 +323,57 @@
       return isoStr.slice(0, 10);
     }
 
+    const LOGO_IMAGE_PATTERNS = [
+      /\/logo[_\-.\/]/i,
+      /\/icon[_\-.\/]/i,
+      /favicon/i,
+      /brand/i,
+      /default[_\-.]?og/i,
+      /ogp[_\-.]?default/i,
+      /no[_\-.]?image/i,
+      /dummy/i,
+      /share[_\-.]?img/i
+    ];
+    const LOGO_IMAGE_DOMAINS = [
+      "s.yimg.jp/images/finance",
+      "finance.yahoo.co.jp",
+      "minkabu.jp/images",
+      "kabutan.jp/images",
+      "news.yahoo.co.jp/images"
+    ];
+
+    function shouldUseContain(imgUrl, isFallback) {
+      if (isFallback) return false;
+      if (!imgUrl) return false;
+      const lower = String(imgUrl).toLowerCase();
+      if (lower.startsWith("data:image/svg+xml")) return false;
+      if (LOGO_IMAGE_PATTERNS.some(re => re.test(lower))) return true;
+      if (LOGO_IMAGE_DOMAINS.some(d => lower.includes(d))) return true;
+      return false;
+    }
+
+    function handleThumbLoad(img) {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      const src = (img.currentSrc || img.src || "").toLowerCase();
+      if (src.startsWith("data:image/svg+xml")) return;
+      const wrap = img.closest(".thumb-wrap");
+      if (!wrap) return;
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      const ratio = w / h;
+      if (w < 240 || h < 140 || ratio > 2.2 || ratio < 0.75) {
+        wrap.classList.add("is-contain");
+      }
+    }
+
+    function handleThumbError(img, cat) {
+      if (!img) return;
+      img.onerror = null;
+      img.src = fallbackSvgDataUri(cat);
+      const wrap = img.closest(".thumb-wrap");
+      if (wrap) wrap.classList.remove("is-contain");
+    }
+
     function render() {
       if (!snapshotData) return;
       const items = Array.isArray(snapshotData.items) ? snapshotData.items : [];
@@ -337,8 +399,9 @@
           ? list.map((it, idx) => {
               const rank = Number.isFinite(it.rank) ? it.rank : idx + 1;
               const badgeCls = rank <= 3 ? `rank-badge rank-${rank}` : "rank-badge";
+              const isFallback = Boolean(it.is_fallback_image || !it.image_url);
               const thumb = it.image_url ? escapeHtml(it.image_url) : fallbackSvgDataUri(cat);
-              const fallback = fallbackSvgDataUri(cat);
+              const wrapCls = shouldUseContain(it.image_url, isFallback) ? "thumb-wrap is-contain" : "thumb-wrap";
               const rel = formatRelativeTime(it.published_at, genIso);
               const absTime = it.published_at ? escapeHtml(it.published_at.slice(0, 16).replace("T", " ")) : "";
               const src = it.source ? `<span class="pill">${escapeHtml(it.source)}</span>` : "";
@@ -350,9 +413,9 @@
                 : "";
 
               return `<article class="news-card">
-                <a class="thumb-wrap" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(it.title)}">
+                <a class="${wrapCls}" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(it.title)}">
                   <span class="${badgeCls}" title="${rank}位">${rank}</span>
-                  <img src="${thumb}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallback}';" />
+                  <img src="${thumb}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="handleThumbLoad(this)" onerror="handleThumbError(this, '${cat}')" />
                 </a>
                 <div class="card-body">
                   <a class="card-title" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.title)}</a>
