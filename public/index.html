@@ -8,10 +8,15 @@
     :root {
       --bg: #0f1115;
       --panel: #171a21;
+      --card: #1d212b;
+      --card-hover: #232834;
       --text: #e6e9ef;
       --muted: #9aa3b2;
       --border: #272c38;
       --accent: #4ea1ff;
+      --gold: #f59e0b;
+      --silver: #94a3b8;
+      --bronze: #b45309;
     }
     * { box-sizing: border-box; }
     body {
@@ -19,10 +24,10 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
     }
     header {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 24px 16px 12px;
       display: flex;
@@ -31,12 +36,12 @@
       align-items: baseline;
       gap: 12px;
     }
-    h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+    h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.02em; }
     .meta { color: var(--muted); font-size: 0.85rem; }
     .tabs {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 16px 16px;
+      padding: 0 16px 18px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -45,48 +50,188 @@
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.88rem;
       cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
+    button.tab:hover { background: var(--card); }
     button.tab[aria-selected="true"] {
       border-color: var(--accent);
+      background: rgba(78, 161, 255, 0.12);
       color: var(--accent);
       font-weight: 600;
     }
     main {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 16px 48px;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 16px;
     }
-    section.card {
+    .grid.single {
+      grid-template-columns: 1fr;
+    }
+    section.category-panel {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
     }
-    section.card h2 {
-      margin: 0 0 12px;
-      font-size: 1rem;
+    section.category-panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
     }
     .count { color: var(--muted); font-size: 0.8rem; font-weight: 400; }
-    ul { list-style: none; margin: 0; padding: 0; }
-    li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    li:last-child { border-bottom: none; }
-    a { color: var(--text); text-decoration: none; font-size: 0.92rem; }
-    a:hover { color: var(--accent); text-decoration: underline; }
-    .sub { color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+    .news-list {
+      display: grid;
+      gap: 10px;
+    }
+    .grid.single .news-list {
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    article.news-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    article.news-card:hover {
+      background: var(--card-hover);
+      border-color: #364054;
+      transform: translateY(-1px);
+    }
+    .grid.single article.news-card {
+      grid-template-columns: 1fr;
+    }
+    .thumb-wrap {
+      position: relative;
+      width: 96px;
+      min-height: 76px;
+      background: #101319;
+      overflow: hidden;
+    }
+    .grid.single .thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+    }
+    .thumb-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .rank-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #e5e7eb;
+      background: rgba(15, 17, 21, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      line-height: 1;
+      z-index: 2;
+    }
+    .rank-badge.rank-1 {
+      background: var(--gold);
+      color: #111827;
+      border-color: #fcd34d;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.45);
+    }
+    .rank-badge.rank-2 {
+      background: var(--silver);
+      color: #0f172a;
+      border-color: #e2e8f0;
+      box-shadow: 0 2px 8px rgba(148, 163, 184, 0.4);
+    }
+    .rank-badge.rank-3 {
+      background: var(--bronze);
+      color: #fff7ed;
+      border-color: #f59e0b;
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.4);
+    }
+    .card-body {
+      padding: 10px 12px 10px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      gap: 6px;
+    }
+    .grid.single .card-body {
+      padding: 12px 14px 14px;
+    }
+    .card-title {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-title:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+    }
+    .pill.mentions {
+      border-color: rgba(78, 161, 255, 0.35);
+      background: rgba(78, 161, 255, 0.12);
+      color: #93c5fd;
+    }
+    .pill.score {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fcd34d;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 12px 0;
+    }
     .error-box {
       margin-top: 20px;
       background: var(--panel);
@@ -105,7 +250,7 @@
   </header>
 
   <nav class="tabs" role="tablist" aria-label="カテゴリ">
-    <button class="tab" role="tab" data-cat="all" aria-selected="true">すべて (40)</button>
+    <button class="tab" role="tab" data-cat="all" aria-selected="true" id="tab-all">すべて</button>
     <button class="tab" role="tab" data-cat="it" aria-selected="false">IT</button>
     <button class="tab" role="tab" data-cat="stocks" aria-selected="false">株</button>
     <button class="tab" role="tab" data-cat="trail" aria-selected="false">トレラン・マラソン</button>
@@ -126,6 +271,13 @@
     };
     const ORDER = ["it", "stocks", "trail", "mountaineering"];
 
+    const FALLBACK_COLORS = {
+      it: ["#1e3a8a", "#0f172a", "IT NEWS"],
+      stocks: ["#065f46", "#052e16", "MARKET"],
+      trail: ["#9a3412", "#431407", "TRAIL & RUN"],
+      mountaineering: ["#334155", "#0f172a", "MOUNTAIN"]
+    };
+
     let snapshotData = null;
     let currentCat = "all";
 
@@ -137,33 +289,87 @@
         .replace(/"/g, "&quot;");
     }
 
+    function fallbackSvgDataUri(cat) {
+      const [c1, c2, label] = FALLBACK_COLORS[cat] || ["#334155", "#0f172a", "NEWS"];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><text x="320" y="192" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="sans-serif" font-size="40" font-weight="700" letter-spacing="4">${label}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function formatRelativeTime(isoStr, baseIsoStr) {
+      if (!isoStr) return "";
+      const target = Date.parse(isoStr);
+      if (Number.isNaN(target)) return "";
+      const base = baseIsoStr ? Date.parse(baseIsoStr) : Date.now();
+      const ref = Number.isNaN(base) ? Date.now() : base;
+      const diffSec = Math.max(0, Math.floor((ref - target) / 1000));
+      if (diffSec < 60) return "たった今";
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}分前`;
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return `${diffHour}時間前`;
+      const diffDay = Math.floor(diffHour / 24);
+      if (diffDay < 7) return `${diffDay}日前`;
+      return isoStr.slice(0, 10);
+    }
+
     function render() {
       if (!snapshotData) return;
       const items = Array.isArray(snapshotData.items) ? snapshotData.items : [];
       const limit = snapshotData.limit_per_category || 10;
 
-      const metaEl = document.getElementById("meta");
-      const gen = snapshotData.generated_at_jst || "-";
-      metaEl.textContent = `更新: ${gen} / 件数: ${items.length}`;
+      const genIso = snapshotData.generated_at_jst || "";
+      const genLabel = genIso ? genIso.slice(0, 16).replace("T", " ") : "-";
+      document.getElementById("meta").textContent = `更新: ${genLabel} JST / 件数: ${items.length}`;
+      const tabAll = document.getElementById("tab-all");
+      if (tabAll) tabAll.textContent = `すべて (${items.length})`;
 
       const cats = currentCat === "all" ? ORDER : [currentCat];
       const grid = document.getElementById("grid");
+      grid.className = currentCat === "all" ? "grid" : "grid single";
 
       grid.innerHTML = cats.map(cat => {
-        const list = items.filter(it => it.category === cat).slice(0, limit);
-        const rows = list.length
-          ? list.map(it => {
-              const pub = it.published_at ? escapeHtml(it.published_at.slice(0, 16).replace("T", " ")) : "";
-              return `<li>
-                <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.title)}</a>
-                <div class="sub">${pub}</div>
-              </li>`;
-            }).join("")
-          : `<li><span class="sub">取得データなし</span></li>`;
+        const list = items
+          .filter(it => it.category === cat)
+          .sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999))
+          .slice(0, limit);
 
-        return `<section class="card">
+        const cards = list.length
+          ? list.map((it, idx) => {
+              const rank = Number.isFinite(it.rank) ? it.rank : idx + 1;
+              const badgeCls = rank <= 3 ? `rank-badge rank-${rank}` : "rank-badge";
+              const thumb = it.image_url ? escapeHtml(it.image_url) : fallbackSvgDataUri(cat);
+              const fallback = fallbackSvgDataUri(cat);
+              const rel = formatRelativeTime(it.published_at, genIso);
+              const absTime = it.published_at ? escapeHtml(it.published_at.slice(0, 16).replace("T", " ")) : "";
+              const src = it.source ? `<span class="pill">${escapeHtml(it.source)}</span>` : "";
+              const mentions = (it.mention_count && it.mention_count > 1)
+                ? `<span class="pill mentions">${escapeHtml(it.mention_count)}件言及</span>`
+                : "";
+              const score = Number.isFinite(it.score)
+                ? `<span class="pill score">注目 ${Number(it.score).toFixed(0)}</span>`
+                : "";
+
+              return `<article class="news-card">
+                <a class="thumb-wrap" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(it.title)}">
+                  <span class="${badgeCls}" title="${rank}位">${rank}</span>
+                  <img src="${thumb}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallback}';" />
+                </a>
+                <div class="card-body">
+                  <a class="card-title" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(it.title)}</a>
+                  <div class="card-meta">
+                    <span title="${absTime}">${escapeHtml(rel)}</span>
+                    ${score}
+                    ${mentions}
+                    ${src}
+                  </div>
+                </div>
+              </article>`;
+            }).join("")
+          : `<div class="empty">取得データなし</div>`;
+
+        return `<section class="category-panel">
           <h2><span>${CATEGORY_LABELS[cat] || cat}</span><span class="count">${list.length}件</span></h2>
-          <ul>${rows}</ul>
+          <div class="news-list">${cards}</div>
         </section>`;
       }).join("");
 
